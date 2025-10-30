@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Telecom Churn Predictor</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='home.css') }}">
+</head>
+<body class="home-body">
+
+    <!-- Navbar -->
+    <header class="navbar">
+        <div class="logo">📡 Telecom Predictor</div>
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#overview">Overview</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <!-- Home Section -->
+    <section id="home" class="container">
+        <h1 class="title">📊 Telecom Customer Churn Prediction</h1>
+        <p class="subtitle">
+            Welcome to our intelligent ML system that predicts whether a telecom customer will stay or leave!  
+            Empowering companies to reduce churn and boost satisfaction.
+        </p>
+        <a href="{{ url_for('login') }}" class="btn">Get Started 🚀</a>
+
+    </section>
+
+    <!-- Overview Section -->
+    <section id="overview" class="overview">
+        <h2>🔍 Project Overview</h2>
+        <p>
+            This project uses Machine Learning algorithms trained on the Telco dataset to predict customer churn.  
+            The model analyzes customer data such as contract type, internet service, tenure, and more to forecast behavior.
+        </p>
+        <ul>
+            <li>✔ Predicts whether a customer is likely to leave.</li>
+            <li>✔ Helps improve customer retention strategies.</li>
+            <li>✔ Simple, accurate, and easy-to-use web interface.</li>
+        </ul>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <h2>📞 Contact Us</h2>
+        <p>If you have any questions, feel free to reach out!</p>
+        <div class="contact-info">
+            <p><strong>Email:</strong> support@telecomchurn.com</p>
+            <p><strong>Phone:</strong> +91 98765 43210</p>
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-linkedin"></i></a>
+                <a href="#"><i class="fab fa-github"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2025 Telecom Churn Predictor | Built with by Thanusree</p>
+    </footer>
+
+    <!-- Font Awesome Icons -->
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+</body>
+</html>

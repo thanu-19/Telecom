@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Sign Up - Telecom Churn Predictor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='auth.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+    <div id="toast" class="toast"></div>
+
+    <div class="auth-container">
+        <h2><i class="fa-solid fa-user-plus"></i> Create Account</h2>
+        <p class="subtitle">Join the Telecom Churn Predictor</p>
+
+        <form method="POST">
+            <div class="input-group">
+                <i class="fa-solid fa-user"></i>
+                <input type="text" name="name" placeholder="Full Name" required>
+            </div>
+            <div class="input-group">
+                <i class="fa-solid fa-envelope"></i>
+                <input type="email" name="email" placeholder="Email" required>
+            </div>
+            <div class="input-group">
+                <i class="fa-solid fa-phone"></i>
+                <input type="text" name="phone" placeholder="Phone Number" required>
+            </div>
+            <div class="input-group">
+                <i class="fa-solid fa-lock"></i>
+                <input type="password" name="password" placeholder="Password" required>
+            </div>
+            <div class="input-group">
+                <i class="fa-solid fa-lock"></i>
+                <input type="password" name="confirm" placeholder="Confirm Password" required>
+            </div>
+            <button type="submit"><i class="fa-solid fa-user-plus"></i> Sign Up</button>
+        </form>
+
+        <p class="link-text">Already have an account? 
+            <a href="{{ url_for('login') }}">Login</a>
+        </p>
+    </div>
+
+    <script>
+        function showToast(msg, type) {
+            const toast = document.getElementById('toast');
+            toast.innerHTML = `<i class="fa-solid ${type === 'success' ? 'fa-circle-check' : 'fa-circle-xmark'}"></i> ${msg}`;
+            toast.className = `toast show ${type}`;
+            setTimeout(() => toast.className = 'toast', 3000);
+        }
+    </script>
+
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        {% for msg in messages %}
+          <script>
+              const message = "{{ msg }}";
+              const type = message.includes("success") ? "success" : "error";
+              showToast(message, type);
+          </script>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+</body>
+</html>

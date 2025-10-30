@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login - Telecom Churn Predictor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='auth.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+    <div id="toast" class="toast"></div>
+
+    <div class="auth-container">
+        <h2><i class="fa-solid fa-right-to-bracket"></i> Welcome Back</h2>
+        <p class="subtitle">Login to your account</p>
+
+        <form method="POST">
+            <div class="input-group">
+                <i class="fa-solid fa-envelope"></i>
+                <input type="email" name="email" placeholder="Email" required>
+            </div>
+            <div class="input-group">
+                <i class="fa-solid fa-lock"></i>
+                <input type="password" name="password" placeholder="Password" required>
+            </div>
+            <button type="submit"><i class="fa-solid fa-right-to-bracket"></i> Login</button>
+        </form>
+
+        <p class="link-text">Don't have an account? 
+            <a href="{{ url_for('signup') }}">Sign up</a>
+        </p>
+    </div>
+
+    <script>
+        function showToast(msg, type) {
+            const toast = document.getElementById('toast');
+            toast.innerHTML = `<i class="fa-solid ${type === 'success' ? 'fa-circle-check' : 'fa-circle-xmark'}"></i> ${msg}`;
+            toast.className = `toast show ${type}`;
+            setTimeout(() => toast.className = 'toast', 3000);
+        }
+    </script>
+
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        {% for msg in messages %}
+          <script>
+              const message = "{{ msg }}";
+              const type = message.includes("Welcome") || message.includes("success") ? "success" : "error";
+              showToast(message, type);
+          </script>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Predictions</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='mypredictions.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-left">Churn Prediction</div>
+        <div class="navbar-right">
+            Welcome, {{ username }} |
+            <a href="{{ url_for('predict_page') }}">Home</a> |
+            <a href="{{ url_for('logout') }}">Logout</a>
+        </div>
+    </nav>
+
+    <h1>📜 My Past Predictions</h1>
+
+    {% if predictions %}
+    <table border="1" cellpadding="10" style="margin:auto; border-collapse:collapse;">
+        <tr>
+            <th>No.</th>
+            <th>Tenure</th>
+            <th>Monthly Charges</th>
+            <th>Total Charges</th>
+            <th>Result</th>
+        </tr>
+        {% for p in predictions %}
+        <tr>
+            <td>{{ loop.index }}</td>
+            <td>{{ p.input_data.tenure }}</td>
+            <td>{{ p.input_data.MonthlyCharges }}</td>
+            <td>{{ p.input_data.TotalCharges }}</td>
+            <td>{{ p.prediction }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+    {% else %}
+        <p style="text-align:center;">No predictions yet!</p>
+    {% endif %}
+</body>
+</html>

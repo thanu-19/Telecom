@@ -1,0 +1,243 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>📱 Telecom Customer Churn Prediction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='index.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        /* Toast Notification Styling */
+        .toast {
+            visibility: hidden;
+            min-width: 320px;
+            background-color: #fff;
+            color: #333;
+            text-align: center;
+            border-radius: 12px;
+            padding: 14px 20px;
+            position: fixed;
+            z-index: 10;
+            left: 50%;
+            bottom: 30px;
+            transform: translateX(-50%);
+            font-size: 17px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            font-weight: 500;
+        }
+
+        .toast.show {
+            visibility: visible;
+            animation: fadein 0.5s, fadeout 0.5s 3s;
+        }
+
+        @keyframes fadein {
+            from {bottom: 0; opacity: 0;} 
+            to {bottom: 30px; opacity: 1;}
+        }
+
+        @keyframes fadeout {
+            from {bottom: 30px; opacity: 1;} 
+            to {bottom: 0; opacity: 0;}
+        }
+
+        .toast.success {
+            border-left: 6px solid #4CAF50;
+        }
+
+        .toast.error {
+            border-left: 6px solid #f44336;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-left">Churn Prediction</div>
+        <div class="navbar-right">
+            Welcome, {{ username }} |
+            <a href="{{ url_for('my_predictions') }}">My Predictions</a> |
+            <a href="{{ url_for('logout') }}">Logout</a>
+        </div>
+    </nav>
+
+
+    <h1>📊 Telecom Customer Churn Prediction</h1>
+
+    <div class="form-container">
+        <form action="/predict" method="post">
+            <!-- Your form fields -->
+            <label>Gender</label>
+            <select name="gender" required>
+                <option value="" disabled selected>Select Gender</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+            </select>
+
+            <label>Senior Citizen</label>
+            <select name="SeniorCitizen" required>
+                <option value="" disabled selected>Select Option</option>
+                <option value="0">No</option>
+                <option value="1">Yes</option>
+            </select>
+
+            <label>Partner</label>
+            <select name="Partner" required>
+                <option value="" disabled selected>Select Option</option>
+                <option value="Yes">Yes</option>
+                <option value="No">No</option>
+            </select>
+
+            <label>Dependents</label>
+            <select name="Dependents" required>
+                <option value="" disabled selected>Select Option</option>
+                <option value="Yes">Yes</option>
+                <option value="No">No</option>
+            </select>
+
+            <label>Tenure (months)</label>
+            <input type="number" name="tenure" placeholder="e.g., 24" required>
+
+            <label>Phone Service</label>
+            <select name="PhoneService" required>
+                <option value="" disabled selected>Select Option</option>
+                <option value="Yes">Yes</option>
+                <option value="No">No</option>
+            </select>
+
+            <label>Multiple Lines</label>
+            <select name="MultipleLines" required>
+                <option value="" disabled selected>Select Option</option>
+                <option value="Yes">Yes</option>
+                <option value="No">No</option>
+                <option value="No phone service">No phone service</option>
+            </select>
+
+            <label>Internet Service</label>
+            <select name="InternetService" required>
+                <option value="" disabled selected>Select Option</option>
+                <option value="DSL">DSL</option>
+                <option value="Fiber optic">Fiber optic</option>
+                <option value="No">No</option>
+            </select>
+
+            <label>Online Security</label>
+            <select name="OnlineSecurity" required>
+                <option value="" disabled selected>Select Option</option>
+                <option value="Yes">Yes</option>
+                <option value="No">No</option>
+                <option value="No internet service">No internet service</option>
+            </select>
+
+            <label>Online Backup</label>
+            <select name="OnlineBackup" required>
+                <option value="" disabled selected>Select Option</option>
+                <option value="Yes">Yes</option>
+                <option value="No">No</option>
+                <option value="No internet service">No internet service</option>
+            </select>
+
+            <label>Device Protection</label>
+            <select name="DeviceProtection" required>
+                <option value="" disabled selected>Select Option</option>
+                <option value="Yes">Yes</option>
+                <option value="No">No</option>
+                <option value="No internet service">No internet service</option>
+            </select>
+
+            <label>Tech Support</label>
+            <select name="TechSupport" required>
+                <option value="" disabled selected>Select Option</option>
+                <option value="Yes">Yes</option>
+                <option value="No">No</option>
+                <option value="No internet service">No internet service</option>
+            </select>
+
+            <label>Streaming TV</label>
+            <select name="StreamingTV" required>
+                <option value="" disabled selected>Select Option</option>
+                <option value="Yes">Yes</option>
+                <option value="No">No</option>
+                <option value="No internet service">No internet service</option>
+            </select>
+
+            <label>Streaming Movies</label>
+            <select name="StreamingMovies" required>
+                <option value="" disabled selected>Select Option</option>
+                <option value="Yes">Yes</option>
+                <option value="No">No</option>
+                <option value="No internet service">No internet service</option>
+            </select>
+
+            <label>Contract</label>
+            <select name="Contract" required>
+                <option value="" disabled selected>Select Option</option>
+                <option value="Month-to-month">Month-to-month</option>
+                <option value="One year">One year</option>
+                <option value="Two year">Two year</option>
+            </select>
+
+            <label>Paperless Billing</label>
+            <select name="PaperlessBilling" required>
+                <option value="" disabled selected>Select Option</option>
+                <option value="Yes">Yes</option>
+                <option value="No">No</option>
+            </select>
+
+            <label>Payment Method</label>
+            <select name="PaymentMethod" required>
+                <option value="" disabled selected>Select Option</option>
+                <option value="Electronic check">Electronic check</option>
+                <option value="Mailed check">Mailed check</option>
+                <option value="Bank transfer (automatic)">Bank transfer (automatic)</option>
+                <option value="Credit card (automatic)">Credit card (automatic)</option>
+            </select>
+
+            <label>Monthly Charges</label>
+            <input type="number" step="0.01" name="MonthlyCharges" placeholder="e.g., 80.50" required>
+
+            <label>Total Charges</label>
+            <input type="number" step="0.01" name="TotalCharges" placeholder="e.g., 4000.50" required>
+
+            <input type="submit" value="Predict">
+        </form>
+    </div>
+
+    <!-- Toast Notification -->
+    {% if prediction_text %}
+        <div id="toast"
+             class="toast {% if 'not churn' in prediction_text.lower() %}success{% else %}error{% endif %}">
+            {% if 'not churn' in prediction_text.lower() %}
+                <i class="fa-solid fa-circle-check" style="color: #4CAF50;"></i>
+            {% else %}
+                <i class="fa-solid fa-circle-xmark" style="color: #f44336;"></i>
+            {% endif %}
+            <span>{{ prediction_text }}</span>
+        </div>
+
+        <script>
+            window.onload = function() {
+                const toast = document.getElementById("toast");
+                toast.classList.add("show");
+                setTimeout(() => toast.classList.remove("show"), 3500);
+            };
+        </script>
+    {% endif %}
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
